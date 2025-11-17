@@ -1,0 +1,24 @@
+# Versión del formato de Docker Compose
+version: '3.8'
+
+# Definición de los servicios (contenedores)
+services:
+  # Nombre de nuestro servicio (puedes llamarlo como quieras)
+  web:
+    # Usamos la imagen oficial de Nginx
+    image: nginx:latest
+
+    # Mapeo de puertos
+    # Expone el puerto 8080 de tu máquina (host) al puerto 80 del contenedor (nginx)
+    ports:
+      - "8081:80"
+
+    # Definición de volúmenes
+    volumes:
+      # Mapea la carpeta './src' de tu máquina (host)
+      # a la carpeta '/usr/share/nginx/html' dentro del contenedor.
+      # Esta es la carpeta donde Nginx busca los archivos HTML por defecto.
+      - ./src:/usr/share/nginx/html:ro 
+
+      # :ro significa 'read-only' (solo lectura). 
+      # Es una buena práctica para que el contenedor no modifique tus archivos fuente.
